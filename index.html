@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ashley 💖</title>
+    <style>
+        body { margin: 0; background: #ffffff; font-family: 'Arial', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; transition: background 0.5s ease; }
+        #pantalla-inicio { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #ffffff; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 100; cursor: pointer; }
+        #pantalla-inicio h2 { color: #d8576b; font-size: 1.3rem; animation: pulse 2s infinite; text-align: center; padding: 0 20px; }
+        .corazon-caida { position: absolute; top: -50px; color: #ffb3c1; font-size: 20px; z-index: 101; animation: caer linear forwards; }
+        @keyframes caer { to { transform: translateY(110vh) rotate(360deg); } }
+        .pantalla-carga { display: none; flex-direction: column; align-items: center; z-index: 101; width: 100%; }
+        .loader-text { color: #d8576b; margin-bottom: 25px; font-size: 1.1rem; text-align: center; padding: 0 20px; }
+        .contenedor-barra { width: 280px; position: relative; }
+        .movil { font-size: 35px; position: absolute; bottom: 12px; left: 0%; transform: translateX(-50%); transition: left 0.05s linear; }
+        .barra-container { width: 100%; height: 12px; background: #f0f0f0; border-radius: 10px; overflow: hidden; border: 1px solid #ddd; }
+        .barra-progreso { width: 0%; height: 100%; transition: width 0.05s linear; }
+        .barra-brasil { background: #009c3b; }
+        .text-brasil { color: #009c3b; font-weight: bold; line-height: 1.4; }
+        .card { background: white; padding: 35px 25px; border-radius: 25px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); text-align: center; width: 85%; max-width: 350px; display: none; z-index: 10; }
+        .btn-container { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 25px; }
+        .btn-si { background: #ff4d6d; color: white; padding: 15px 30px; border-radius: 50px; font-weight: bold; border: none; font-size: 1.1rem; width: 100%; cursor: pointer; }
+        .btn-escapar { background: #f8f9fa; color: #d8576b; padding: 10px 20px; border-radius: 50px; font-size: 14px; border: 1px solid #ffb3c1; position: relative; cursor: pointer; }
+        h1 { color: #d8576b; margin: 0; font-size: 1.7rem; }
+        @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <audio id="miMusica" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="pantalla-inicio" onclick="iniciarTodo()">
+        <div style="font-size: 55px; margin-bottom: 15px;">🌻🌹🌻</div>
+        <h2>Toca las flores para tu serenata</h2>
+    </div>
+
+    <div id="carga-perrito" class="pantalla-carga">
+        <div class="loader-text">Ashley, un perrito te trae algo...</div>
+        <div class="contenedor-barra">
+            <div id="perrito" class="movil">🐕</div>
+            <div class="barra-container"><div id="progreso1" class="barra-progreso" style="background: #ff4d6d;"></div></div>
+        </div>
+    </div>
+
+    <div id="pre-pregunta" class="card">
+        <h1>¡Hola Ashley! 🌸</h1>
+        <p>Tengo algo muy importante que preguntarte...</p>
+        <div class="btn-container">
+            <button class="btn-si" onclick="iniciarCargaBrasil()">¡Sí, quiero saber! 😍</button>
+            <button id="btn-no-1" class="btn-escapar" onmouseover="moverBoton('btn-no-1')">No quiero saber ☹️</button>
+        </div>
+    </div>
+
+    <div id="carga-brasil" class="pantalla-carga">
+        <div class="loader-text text-brasil">Brasil tu país soñado, pronto la conocerás 😘</div>
+        <div class="contenedor-barra">
+            <div id="bandera" class="movil">🇧🇷</div>
+            <div class="barra-container" style="border-color: #ffdf00;"><div id="progreso-brasil" class="barra-progreso barra-brasil"></div></div>
+        </div>
+    </div>
+
+    <div id="pregunta-final" class="card">
+        <h1>¿Quieres ser mi San Valentín? 💖</h1>
+        <div class="btn-container">
+            <button class="btn-si" onclick="aceptar()">¡SÍ! 😍</button>
+            <button id="btn-no-2" class="btn-escapar" onmouseover="moverBoton('btn-no-2')">No ☹️</button>
+        </div>
+    </div>
+
+    <div id="exito-card" class="card">
+        <div style="font-size: 70px;">❤️</div>
+        <h1>¡SIII! 🥰</h1>
+        <p>¡Sabía que dirías que sí, Ashley! <br> Me has hecho muy feliz.</p>
+        <div style="font-size: 30px; margin-top: 10px;">🌹✨🌷</div>
+    </div>
+
+    <script>
+        const musica = document.getElementById('miMusica');
+
+        function crearLluvia() {
+            const pantalla = document.getElementById('pantalla-inicio');
+            if (!pantalla || pantalla.classList.contains('hidden')) return;
+            const heart = document.createElement('div');
+            heart.classList.add('corazon-caida');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            pantalla.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(crearLluvia, 300);
+
+        function iniciarTodo() {
+            // Intenta reproducir el archivo local
+            musica.play().catch(e => {
+                console.log("Error al reproducir. Asegúrate de que el archivo musica.mp3 esté en la misma carpeta.");
+            });
+            
+            document.getElementById('pantalla-inicio').classList.add('hidden');
+            document.getElementById('carga-perrito').style.display = 'flex';
+            llenarBarra('progreso1', 'perrito', () => {
+                document.getElementById('carga-perrito').style.display = 'none';
+                document.getElementById('pre-pregunta').style.display = 'block';
+                document.body.style.background = "#ffe5ec";
+            });
+        }
+
+        function iniciarCargaBrasil() {
+            document.getElementById('pre-pregunta').style.display = 'none';
+            document.getElementById('carga-brasil').style.display = 'flex';
+            document.body.style.background = "#ffffff";
+            llenarBarra('progreso-brasil', 'bandera', () => {
+                document.getElementById('carga-brasil').style.display = 'none';
+                document.getElementById('pregunta-final').style.display = 'block';
+                document.body.style.background = "#ffe5ec";
+            });
+        }
+
+        function llenarBarra(idBarra, idMovil, callback) {
+            let barra = document.getElementById(idBarra);
+            let movil = document.getElementById(idMovil);
+            let ancho = 0;
+            let intervalo = setInterval(() => {
+                if (ancho >= 100) { clearInterval(intervalo); setTimeout(callback, 600); }
+                else { ancho++; barra.style.width = ancho + '%'; movil.style.left = ancho + '%'; }
+            }, 50);
+        }
+
+        function moverBoton(id) {
+            const btn = document.getElementById(id);
+            btn.style.position = 'fixed'; 
+            btn.style.left = Math.random() * (window.innerWidth - btn.offsetWidth) + "px";
+            btn.style.top = Math.random() * (window.innerHeight - btn.offsetHeight) + "px";
+        }
+
+        function aceptar() {
+            document.getElementById('pregunta-final').style.display = 'none';
+            document.getElementById('exito-card').style.display = 'block';
+            document.body.style.background = "#ffffff";
+        }
+    </script>
+</body>
+</html>
